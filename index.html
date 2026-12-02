@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DevQuest - Level up your programming skills through daily coding challenges.">
+    <title>DevQuest | Developer Challenge Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i data-lucide="terminal"></i>
+                </div>
+                <h2>DevQuest<span>.</span></h2>
+            </div>
+
+            <p class="nav-label">MENU</p>
+
+            <nav>
+                <a href="#dashboard" class="nav-link active">
+                    <i data-lucide="layout-dashboard"></i> Dashboard
+                </a>
+
+                <a href="#challenge" class="nav-link">
+                    <i data-lucide="code-2"></i> Challenges
+                </a>
+
+                <a href="#achievements" class="nav-link">
+                    <i data-lucide="trophy"></i> Achievements
+                </a>
+
+                <a href="#leaderboard" class="nav-link">
+                    <i data-lucide="medal"></i> Leaderboard
+                </a>
+                <a href="#playground" class="nav-link">
+                    <i data-lucide="code"></i> Code Playground
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="profile">
+                    <div class="avatar">BS</div>
+                    <div>
+                        <strong>Developer</strong>
+                        <small>Rookie Coder</small>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main content -->
+        <main class="main-content" id="dashboard">
+
+            <header class="topbar">
+                <div>
+                    <p class="welcome">WELCOME BACK 👋</p>
+                    <h1>Developer Dashboard</h1>
+                </div>
+
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <i data-lucide="sun-moon"></i>
+                </button>
+            </header>
+
+            <!-- Hero -->
+            <section class="hero">
+                <div>
+                    <span class="hero-tag">YOUR CODING JOURNEY STARTS HERE</span>
+                    <h2>Code. Learn. <span>Level Up.</span></h2>
+                    <p>Challenge yourself, sharpen your skills and become a better developer every day.</p>
+                    <a href="#challenge" class="primary-btn">Start a challenge <i data-lucide="arrow-right"></i></a>
+                </div>
+                <div class="hero-icon">
+                    <i data-lucide="braces"></i>
+                </div>
+            </section>
+
+            <!-- Stats -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon purple"><i data-lucide="zap"></i></div>
+                    <p>Total XP</p>
+                    <h2 id="totalXP">0</h2>
+                    <small>Experience earned</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange"><i data-lucide="flame"></i></div>
+                    <p>Day Streak</p>
+                    <h2 id="streak">0</h2>
+                    <small>Consecutive active days</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green"><i data-lucide="check-circle"></i></div>
+                    <p>Completed</p>
+                    <h2 id="completed">0</h2>
+                    <small>Challenges completed</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue"><i data-lucide="award"></i></div>
+                    <p>Current Level</p>
+                    <h2 id="level">1</h2>
+                    <small>Keep progressing</small>
+                </div>
+            </section>
+
+            <!-- Progress -->
+            <section class="progress-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Your Progress</h2>
+                        <p>Every challenge gets you closer to mastery.</p>
+                    </div>
+                    <span id="levelLabel">Level 1</span>
+                </div>
+
+                <div class="progress-info">
+                    <span id="xpProgress">0 / 100 XP</span>
+                    <span id="progressPercentage">0%</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </section>
+
+            <!-- Challenges -->
+            <section class="challenge-section" id="challenge">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Daily Challenge</h2>
+                        <p>Test your programming knowledge.</p>
+                    </div>
+                    <span class="challenge-badge">+50 XP</span>
+                </div>
+
+                <div class="challenge-card">
+                    <div class="challenge-top">
+                        <span id="category">JavaScript</span>
+                        <span id="questionNumber">Question 1</span>
+                    </div>
+
+                    <h3 id="question">Loading question...</h3>
+
+                    <div class="answers" id="answers"></div>
+
+                    <div class="feedback" id="feedback" aria-live="polite"></div>
+
+                    <button class="primary-btn submit-btn" id="nextButton" disabled>
+                        Next question <i data-lucide="arrow-right"></i>
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- Achievements -->
+
+            <!-- CODE PLAYGROUND -->
+            <section class="playground-section" id="playground">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Code Playground</h2>
+                        <p>Write JavaScript, run your code and experiment.</p>
+                    </div>
+                    <span class="challenge-badge">JavaScript IDE</span>
+                </div>
+
+                <div class="playground-card">
+
+                    <div class="editor-toolbar">
+                        <div class="editor-tab">
+                            <i data-lucide="file-code"></i> script.js
+                        </div>
+
+                        <button class="run-btn" id="runCode">
+                <i data-lucide="play"></i>
+                Run Code
+            </button>
+                    </div>
+
+                    <div class="editor-container">
+                        <div class="line-numbers" id="lineNumbers">1</div>
+
+                        <textarea id="codeEditor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="JavaScript code editor">// Welcome to DevQuest!
+
+function greetDeveloper(name) {
+    return `Hello, ${name}! Welcome to DevQuest.`;
+}
+
+console.log(greetDeveloper("Developer"));
+
+console.log("Let's start coding!");</textarea>
+                    </div>
+
+                    <div class="console-header">
+                        <span>
+                <i data-lucide="terminal"></i>
+                OUTPUT CONSOLE
+            </span>
+
+                        <button id="clearConsole">Clear</button>
+                    </div>
+
+                    <div class="console-output" id="consoleOutput" aria-live="polite">
+                        <p class="console-placeholder">
+                            Your program output will appear here...
+                        </p>
+                    </div>
+
+                    <div class="editor-footer">
+                        <span>JavaScript</span>
+                        <span id="editorStatus">Ready</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="achievements-section" id="achievements">
+                <div class="section-heading">
+                    <div>
+                        <h2>Achievements</h2>
+                        <p>Milestones worth celebrating.</p>
+                    </div>
+                </div>
+
+                <div class="achievement-grid">
+                    <div class="achievement-card" id="firstAchievement">
+                        <i data-lucide="code"></i>
+                        <h3>First Steps</h3>
+                        <p>Complete your first challenge.</p>
+                        <span class="locked">Locked</span>
+                    </div>
+
+                    <div class="achievement-card" id="xpAchievement">
+                        <i data-lucide="zap"></i>
+                        <h3>XP Hunter</h3>
+                        <p>Earn 100 XP.</p>
+                        <span class="locked">Locked</span>
+                    </div>
+
+                    <div class="achievement-card" id="masterAchievement">
+                        <i data-lucide="trophy"></i>
+                        <h3>Quiz Master</h3>
+                        <p>Complete 10 challenges.</p>
+                        <span class="locked">Locked</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Leaderboard -->
+            <section class="leaderboard-section" id="leaderboard">
+                <div class="section-heading">
+                    <div>
+                        <h2>Leaderboard</h2>
+                        <p>See how you rank against other developers.</p>
+                    </div>
+                </div>
+
+                <div class="leaderboard-card">
+                    <div class="leader-row">
+                        <span>#1</span>
+                        <div class="avatar">JD</div>
+                        <strong>Jordan Dev</strong>
+                        <span>1250 XP</span>
+                    </div>
+
+                    <div class="leader-row">
+                        <span>#2</span>
+                        <div class="avatar">AC</div>
+                        <strong>Alex Coder</strong>
+                        <span>980 XP</span>
+                    </div>
+
+                    <div class="leader-row">
+                        <span>#3</span>
+                        <div class="avatar">MK</div>
+                        <strong>Morgan Keys</strong>
+                        <span>750 XP</span>
+                    </div>
+                </div>
+            </section>
+
+            <footer>
+                <p>Built with curiosity and code. © 2026 DevQuest.</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
